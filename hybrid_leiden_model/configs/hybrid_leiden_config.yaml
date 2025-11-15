@@ -1,0 +1,41 @@
+# Configuration for Hybrid Leiden + Node2Vec Refinement Algorithm
+
+# Streaming parameters
+batch_size: 1000
+snapshot_interval_edges: 10000
+
+# Hybrid Leiden parameters
+hybrid_leiden:
+  # Boundary identification
+  boundary_confidence_threshold: 0.6  # Nodes with confidence < 0.6 are boundary nodes
+  
+  # Refinement
+  max_refinement_iterations: 3  # Maximum iterations for boundary node refinement
+  embedding_similarity_weight: 0.5  # Weight for embedding similarity (vs structural evidence)
+  
+  # Temporal smoothing
+  temporal_smoothing_weight: 0.3  # Weight for temporal consistency
+  temporal_stability_threshold: 0.7  # Stability threshold for preserving assignments
+  
+  # Performance
+  min_nodes_for_refinement: 10  # Minimum nodes required to run refinement
+  
+  # Random state
+  random_state: 42
+
+# Embedding parameters (optional overrides - null means auto-optimize)
+embeddings:
+  dimensions: null  # null = auto-optimize based on graph characteristics
+  num_walks: null
+  walk_length: null
+  p: null
+  q: null
+  window_size: null
+  epochs: null
+
+# Output configuration
+output:
+  results_file: "results/HybridLeiden_reddit_results.csv"
+  metrics_file: "results/HybridLeiden_metrics.json"
+  save_partitions: false  # Set to true to save partition files
+  partition_dir: "results/partitions/"

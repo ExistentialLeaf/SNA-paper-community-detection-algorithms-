@@ -1,0 +1,73 @@
+# Enhanced Embedding LSTM Configuration
+
+# Basic parameters
+window_T_seconds: 7776000  # 90 days sliding window
+snapshot_interval_edges: 10000
+random_seed: 42
+
+# Enhanced embedding parameters
+embedding_dim: 128  # Adaptive, will be optimized based on graph size
+node2vec_optimization: true
+community_aware_walks: true
+stability_enhanced_warmstart: true
+
+# Advanced LSTM parameters
+lstm_hidden_dim: 256
+lstm_num_layers: 2
+lstm_dropout: 0.2
+use_attention: true
+use_graph_features: true
+bidirectional_lstm: true
+
+# Sequence handling
+min_sequence_length: 3
+max_sequence_length: 8
+adaptive_sequence_length: true
+stability_threshold: 0.5
+presence_threshold: 0.8
+
+# Structural features
+feature_scaling: "standard"  # "standard", "minmax", "robust", "none"
+max_nodes_centrality: 1000  # Limit centrality computation for performance
+include_degree: true
+include_clustering: true
+include_centrality: true
+include_pagerank: true
+include_local_features: true
+include_global_features: true
+
+# Adaptive clustering
+dynamic_method_selection: true
+adaptive_cluster_count: true
+temporal_stability_regularization: true
+clustering_performance_tracking: true
+
+# Ensemble prediction
+ensemble_voting: true
+confidence_weighting: true
+temporal_consistency_enforcement: true
+ensemble_adaptation_rate: 0.1
+
+# Training parameters
+learning_rate: 0.001
+batch_size: 32
+training_epochs_per_update: 1
+gradient_clip_norm: 1.0
+temporal_consistency_weight: 0.3
+
+# Performance optimization
+max_embedding_cache_size: 100
+max_model_cache_size: 10
+memory_efficient_mode: true
+
+# Evaluation
+calculate_nmi: true
+calculate_ari: true
+track_temporal_stability: true
+compare_with_baselines: true
+
+# Output
+save_intermediate_results: true
+save_ensemble_diagnostics: true
+save_performance_plots: true
+verbose_logging: true

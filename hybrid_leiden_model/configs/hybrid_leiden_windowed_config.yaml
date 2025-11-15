@@ -1,0 +1,45 @@
+# Configuration for Hybrid Leiden + Node2Vec with Sliding Window
+# This version should beat SlidingLouvain by using better algorithm + refinement
+
+# Streaming parameters
+batch_size: 1000
+snapshot_interval_edges: 10000
+
+# Sliding window parameters
+window_seconds: 7776000  # 90 days (same as SlidingLouvain for fair comparison)
+
+# Hybrid Leiden parameters (more aggressive for better performance)
+hybrid_leiden:
+  # Boundary identification (more aggressive)
+  boundary_confidence_threshold: 0.5  # Lower = more boundary nodes (was 0.6)
+  
+  # Refinement (more iterations)
+  max_refinement_iterations: 5  # More refinement (was 3)
+  embedding_similarity_weight: 0.6  # Trust embeddings more (was 0.5)
+  
+  # Temporal smoothing
+  temporal_smoothing_weight: 0.3
+  temporal_stability_threshold: 0.7
+  
+  # Performance
+  min_nodes_for_refinement: 10
+  
+  # Random state
+  random_state: 42
+
+# Embedding parameters (optional overrides)
+embeddings:
+  dimensions: null  # Auto-optimize
+  num_walks: null
+  walk_length: null
+  p: null
+  q: null
+  window_size: null
+  epochs: null
+
+# Output configuration
+output:
+  results_file: "results/HybridLeidenWindowed_reddit_results.csv"
+  metrics_file: "results/HybridLeidenWindowed_metrics.json"
+  save_partitions: false
+  partition_dir: "results/partitions/"

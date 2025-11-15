@@ -1,0 +1,93 @@
+# Optimization Configuration - Remove Hardcoding
+# All parameters are configurable and adaptive
+
+# Graph Analysis Thresholds
+community_structure:
+  strong_threshold: 0.25
+  moderate_threshold: 0.1
+
+# Node2Vec Parameters
+node2vec:
+  strong_communities:
+    p_base: 0.2
+    q_base: 3.5
+    dim_factor: 0.12
+    walks_base: 25
+    length_base: 35
+    epochs_base: 4
+  
+  moderate_communities:
+    p_base: 0.3
+    q_base: 2.8
+    dim_factor: 0.1
+    walks_base: 22
+    length_base: 32
+    epochs_base: 3
+  
+  weak_communities:
+    p_base: 0.5
+    q_base: 2.0
+    dim_factor: 0.08
+    walks_base: 20
+    length_base: 30
+    epochs_base: 3
+
+# Size-based Adjustments
+graph_size:
+  large_threshold: 15000
+  small_threshold: 5000
+  large_walk_factor: 0.72
+  large_length_factor: 0.8
+  small_walk_factor: 0.8
+  small_length_factor: 0.71
+
+# Clustering Parameters
+clustering:
+  min_cluster_factor: 0.5
+  max_cluster_factor: 0.25
+  max_cluster_limit: 150
+  silhouette_candidates: 8
+  kmeans_initializations: 12
+  kmeans_max_iter: 500
+  kmeans_tolerance: 1e-6
+
+# LSTM Parameters
+lstm:
+  sequence_length: 5
+  hidden_dim: 192
+  num_layers: 2
+  dropout: 0.15
+  learning_rate: 0.0008
+  weight_decay: 2e-4
+  training_epochs: 3
+  gradient_clip: 0.8
+  refinement_confidence_threshold: 0.7
+  refinement_probability: 0.25
+
+# Ensemble Parameters
+ensemble:
+  modularity_threshold_factor: 0.94
+  temporal_smoothing_strength: 0.15
+  top_methods_count: 3
+
+# Performance Targets
+targets:
+  modularity_target: 0.68
+  improvement_baseline: 0.60
+
+# GPU Configuration
+gpu:
+  memory_fraction: 0.8
+  batch_size: 64
+  use_mixed_precision: true
+
+# Caching
+cache:
+  embedding_cache_dir: "final_emb_cache"
+  max_history_length: 7
+  max_partition_history: 3
+
+# Output
+output:
+  results_file: "FinalOptimized_reddit_results.csv"
+  verbose_logging: true
